@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA | The Elite Dining Experience</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #c29d59; /* Luxury Gold */
+            --bg: #0a0a0a;
+            --text: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(194, 157, 89, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 8%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--primary); letter-spacing: 3px; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 10vw, 6rem); margin-bottom: 20px; color: var(--primary); }
+        .hero p { font-size: 1.2rem; letter-spacing: 5px; text-transform: uppercase; opacity: 0.8; }
+
+        /* Section Styling */
+        section { padding: 100px 8%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--primary); }
+        .section-title div { height: 2px; width: 60px; background: var(--primary); margin: 15px auto; }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        /* Glass Food Card */
+        .food-card {
+            background: var(--glass); border: 1px solid var(--border);
+            border-radius: 20px; overflow: hidden; backdrop-filter: blur(10px);
+            transition: 0.5s; position: relative;
+        }
+        .food-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 15px 30px rgba(194,157,89,0.1); }
+        
+        .food-img { width: 100%; height: 250px; object-fit: cover; transition: 0.5s; }
+        .food-card:hover .food-img { scale: 1.1; }
+
+        .food-info { padding: 25px; text-align: center; }
+        .food-info h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 10px; }
+        .food-info p { font-size: 14px; opacity: 0.6; margin-bottom: 15px; min-height: 40px; }
+        .price { color: var(--primary); font-size: 22px; font-weight: 700; }
+
+        /* Reservation Form */
+        .reservation-box {
+            max-width: 800px; margin: auto; background: var(--glass);
+            padding: 50px; border-radius: 30px; border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input, select {
+            width: 100%; padding: 15px; border-radius: 10px; border: 1px solid var(--border);
+            background: rgba(255,255,255,0.05); color: white; outline: none;
+        }
+        .btn-book {
+            grid-column: span 2; padding: 18px; background: var(--primary);
+            color: black; font-weight: 800; border: none; border-radius: 10px;
+            cursor: pointer; margin-top: 20px; transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-book:hover { transform: scale(1.02); box-shadow: 0 0 20px var(--primary); }
+
+        footer { text-align: center; padding: 50px; border-top: 1px solid var(--border); opacity: 0.5; }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">LUMINA</div>
+        <div style="cursor: pointer; font-weight: 600;"><i class="fas fa-utensils"></i> MENU</div>
+    </nav>
+
+    <header class="hero">
+        <h1>SAVOR THE ART</h1>
+        <p>A Symphony of International Flavors</p>
+    </header>
+
+    <section id="menu">
+        <div class="section-title">
+            <h2>SIGNATURE DISHES</h2>
+            <div></div>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            </div>
+    </section>
+
+    <section style="height: 400px; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1550966842-2849a2259882?q=80&w=2070&auto=format&fit=crop'); background-attachment: fixed; background-size: cover;">
+    </section>
+
+    <section id="reservation">
+        <div class="section-title">
+            <h2>RESERVE A TABLE</h2>
+            <div></div>
+        </div>
+        <div class="reservation-box">
+            <form class="form-grid">
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Email Address">
+                <input type="date">
+                <select>
+                    <option>People: 2 Persons</option>
+                    <option>People: 4 Persons</option>
+                    <option>People: 6+ Persons</option>
+                </select>
+                <button type="submit" class="btn-book">Confirm Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Lumina Fine Dining. Crafted for the Culinary Connoisseur.
+    </footer>
+
+    <script>
+        const foods = [
+            { name: "Ribeye Steak", desc: "Premium Wagyu beef with garlic butter.", price: "$45", img: "https://images.unsplash.com/photo-1546241072-48010ad2862c?q=80&w=600" },
+            { name: "Lobster Thermidor", desc: "Creamy lobster baked in a shell.", price: "$58", img: "https://images.unsplash.com/photo-1553163147-622ab57b682b?q=80&w=600" },
+            { name: "Truffle Pasta", desc: "Handmade pasta with black truffle.", price: "$32", img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=600" },
+            { name: "Atlantic Salmon", desc: "Pan-seared with lemon and herbs.", price: "$38", img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=600" },
+            { name: "Sushi Platter", desc: "Chef's selection of fresh sashimi.", price: "$52", img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=600" },
+            { name: "Duck Confit", desc: "Slow-cooked duck with cherry glaze.", price: "$42", img: "https://images.unsplash.com/photo-1514516311115-5dc100a0628e?q=80&w=600" },
+            { name: "Rack of Lamb", desc: "Grilled lamb with mint reduction.", price: "$48", img: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=600" },
+            { name: "Oyster Rock", desc: "Fresh oysters with spinach topping.", price: "$28", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=600" },
+            { name: "Filet Mignon", desc: "Tender cut beef with red wine jus.", price: "$55", img: "https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=600" },
+            { name: "Risotto Funghi", desc: "Creamy rice with wild mushrooms.", price: "$30", img: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?q=80&w=600" },
+            { name: "Caviar Toast", desc: "Premium caviar on brioche bread.", price: "$85", img: "https://images.unsplash.com/photo-1541529086526-db283c563270?q=80&w=600" },
+            { name: "Scallop Carpaccio", desc: "Thinly sliced raw scallops.", price: "$35", img: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?q=80&w=600" },
+            { name: "Chicken Roulade", desc: "Stuffed chicken with asparagus.", price: "$28", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=600" },
+            { name: "Pesto Gnocchi", desc: "Soft potato dumplings with basil.", price: "$26", img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=600" },
+            { name: "Seafood Paella", desc: "Spanish rice with mix seafood.", price: "$40", img: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?q=80&w=600" },
+            { name: "Burrata Salad", desc: "Fresh burrata with heirloom tomato.", price: "$22", img: "https://images.unsplash.com/photo-1592417817098-8fd3d9ebc4a5?q=80&w=600" },
+            { name: "Chocolate Soufflé", desc: "Warm lava cake with gold leaf.", price: "$18", img: "https://images.unsplash.com/photo-1579954115545-a95591f28bee?q=80&w=600" },
+            { name: "Tiramisu Elite", desc: "Classic coffee dessert with a twist.", price: "$15", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600" },
+            { name: "Gold Wagyu Burger", desc: "Luxury beef burger with gold foil.", price: "$120", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600" },
+            { name: "Cognac Coffee", desc: "Hand-brewed with aged cognac.", price: "$25", img: "https://images.unsplash.com/photo-1541167760496-162955ed8a9f?q=80&w=600" }
+        ];
+
+        const container = document.getElementById('menu-container');
+
+        foods.forEach(food => {
+            const card = document.createElement('div');
+            card.className = 'food-card';
+            card.innerHTML = `
+                <img src="${food.img}" class="food-img" alt="${food.name}">
+                <div class="food-info">
+                    <h3>${food.name}</h3>
+                    <p>${food.desc}</p>
+                    <span class="price">${food.price}</span>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
